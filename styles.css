@@ -154,3 +154,12 @@ body.nav-drawer-open{overflow:hidden}
  .care-posts time{justify-self:end}
  .care-posts p{font-size:14px}
 }
+
+/* Star cursor on clickable items; press feedback itself lives in app.js. */
+@media(hover:hover) and (pointer:fine){
+ :is(a[href],button,summary):not(:disabled,[aria-disabled=true]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Cpath%20d%3D%27M4.8%204.8L12.9%207.3L19.9%202.4L20.1%2010.9L26.8%2016.0L18.8%2018.8L16.0%2026.8L10.9%2020.1L2.4%2019.9L7.3%2012.9Z%27%20fill%3D%27%23f8da78%27%20stroke%3D%27%23244e3d%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 4 4,pointer!important}
+ :is(a[href],button,summary):not(:disabled,[aria-disabled=true]):active{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Cpath%20d%3D%27M4.7%204.7L11.0%206.7L16.3%202.9L16.4%209.4L21.7%2013.4L15.5%2015.5L13.4%2021.7L9.4%2016.4L2.9%2016.3L6.7%2011.0Z%27%20fill%3D%27%23eab53c%27%20stroke%3D%27%23244e3d%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 4 4,pointer!important}
+}
+:is(a,button,summary){-webkit-tap-highlight-color:transparent}
+.star-pop{position:fixed;z-index:2147483000;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none;background:#eab53c;clip-path:polygon(50% 0,65% 32%,100% 38%,75% 62%,81% 97%,50% 80%,19% 97%,25% 62%,0 38%,35% 32%)}
+.star-pop.sage{background:#7fa56b}

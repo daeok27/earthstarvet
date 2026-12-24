@@ -404,3 +404,50 @@
   renderLinks({});
   loadPublicContent().catch(() => { /* Keep static page usable offline. */ });
 })();
+
+// Press feedback: a small squeeze, a springy release and a few stars. Idle cost is zero.
+(() => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!Element.prototype.animate) return;
+  const target = event => {
+    const el = event.target.closest?.('a[href],button,summary');
+    return el && !el.disabled && el.getAttribute('aria-disabled') !== 'true' ? el : null;
+  };
+  let held = null;
+  const release = () => {
+    if (!held) return;
+    const { el, scale, press } = held;
+    held = null;
+    el.animate([{ scale }, { scale: 1 + (1 - scale) * .6, offset: .45 }, { scale: 1 }], { duration: 280, easing: 'ease-out' });
+    press.cancel();
+  };
+  document.addEventListener('pointerdown', event => {
+    release();
+    const el = target(event);
+    if (!el || event.button || calm.matches) return;
+    // About 10px narrower at any size, so wide cards do not lurch.
+    const scale = Math.max(.92, 1 - 10 / Math.max(el.offsetWidth, 1));
+    held = { el, scale, press: el.animate([{ scale: 1 }, { scale }], { duration: 80, easing: 'ease-out', fill: 'forwards' }) };
+  }, { passive: true });
+  for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, release, { passive: true });
+  window.addEventListener('blur', release);
+  document.addEventListener('click', event => {
+    if (!event.detail || calm.matches || !target(event)) return;
+    for (let i = 0; i < 6; i++) {
+      const star = document.createElement('i');
+      star.className = i % 3 === 2 ? 'star-pop sage' : 'star-pop';
+      star.setAttribute('aria-hidden', 'true');
+      star.style.left = event.clientX + 'px';
+      star.style.top = event.clientY + 'px';
+      document.body.append(star);
+      const angle = (i * 60 - 90 + Math.random() * 24) * Math.PI / 180;
+      const reach = 30 + Math.random() * 16;
+      const to = 'translate(' + Math.cos(angle) * reach + 'px,' + Math.sin(angle) * reach + 'px)';
+      star.animate([
+        { transform: 'translate(0,0) scale(.3)', opacity: 1, easing: 'cubic-bezier(.15,.8,.3,1)' },
+        { transform: to + ' scale(1) rotate(70deg)', opacity: 1, offset: .6, easing: 'ease-in' },
+        { transform: to + ' scale(.2) rotate(130deg)', opacity: 0 }
+      ], { duration: 560 }).onfinish = () => star.remove();
+    }
+  }, { capture: true });
+})();
