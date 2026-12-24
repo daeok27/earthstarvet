@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const config = window.JIGU_CONFIG || {};
+  const config = window.EARTHSTAR_CONFIG || {};
   // One navigation tree: desktop overlay flyouts, mobile modal accordion drawer.
   const menuButton = document.querySelector('.menu-toggle');
   const header = document.querySelector('.site-header');
@@ -166,7 +166,7 @@
   });
   desktopQuery.addEventListener('change', updateMode);
   updateMode();
-  if (config.title) { document.title = config.title + ' | 모두 소중한 가족'; }
+  document.title = '지구별 동물병원 | EARTH STAR';
   const validHttps = value => { try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname ? url.href : null; } catch { return null; } };
   const contact = config.contact || {};
   const phone = typeof contact.phone === 'string' ? contact.phone.trim() : '';

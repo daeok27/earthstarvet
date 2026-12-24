@@ -1,6 +1,14 @@
-# 지구별 동물병원 · Jigu Animal Hospital
+# 지구별 동물병원 · Earth Star Animal Hospital
 
-A warm, responsive Korean static homepage. No framework, dependency, build step, analytics, remote fonts, tracking, music, or audio. The clinic exterior/interior SVG hero remains unchanged and explicitly marked as concept artwork. The dedicated dog/cat photo cards and retained special-animal photo banner use original AI-generated brand imagery, explicitly not actual clinic patients.
+A warm, responsive Korean static homepage. No framework, dependency, build step, analytics, remote fonts, tracking, music, or audio. The clinic exterior/interior SVG geometry remains unchanged, with only English sign lettering updated, and the hero is explicitly marked as concept artwork. The dedicated dog/cat photo cards and retained special-animal photo banner use original AI-generated brand imagery, explicitly not actual clinic patients.
+
+## Brand and deployment targets
+
+- English brand: **EARTH STAR / Earth Star Animal Hospital**. Korean clinic name remains **지구별 동물병원**.
+- Target repository: https://github.com/daeok27/earthstarvet
+- Expected Vercel project: https://vercel.com/tt-family/earthstarvet
+- Expected preview URL: https://earthstarvet.vercel.app
+- Candidate domain: **earthstarvet.com**. It has **not been purchased or connected**. These target URLs do not assert completed remote renaming, deployment, or domain ownership; the parent handles remote operations and verification. No canonical URL is set.
 
 ## Preview
 
@@ -15,7 +23,7 @@ Upload these flat root files to the repository root. Import repository into Verc
 - index.html: Korean semantic page with skip link, anchor navigation, FAQs and contact placeholders
 - styles.css: responsive cream/sage/forest styling, reduced-motion support, safe-area mobile contact bar
 - app.js: desktop flyouts, modal mobile drawer and accordion navigation, separate manual clinic-space and special-animal image selectors, and safe contact activation
-- config.js: window.JIGU_CONFIG, centralized title, phone, address, directions, channel URLs, hero image settings, companionImages, and exoticImages asset configuration
+- config.js: window.EARTHSTAR_CONFIG, unchanged Korean clinic name, phone, address, directions, channel URLs, hero image settings, companionImages, and exoticImages asset configuration
 - exterior.svg: original exterior concept illustration with 지구별 sign
 - interior.svg: original plant-filled interior concept illustration
 - companion-dog.webp, companion-dog-960.webp, companion-dog-640.webp: original AI garden-dog brand photo and responsive variants
@@ -31,7 +39,7 @@ Upload these flat root files to the repository root. Import repository into Verc
 
 Edit config.js only after verifying each value with the clinic. No phone, address, URL, team identity, business hours, review, clinical case, or credential has been fabricated. Empty phone and channel values keep links visibly unavailable and without href. Only valid HTTPS channel URLs activate; phone numbers must contain 8–15 digits after punctuation removal. Link text and addresses use textContent. External links get noopener/noreferrer. Social slots stay PREPARING until URLs are provided. No domain is assumed or canonical link set.
 
-Contact fields: phone (display-format phone string), address, directions (parking/public transit), kakaoUrl, naverUrl, mapUrl. Social fields: youtubeUrl, blogUrl, instagramUrl. The title field updates the document title; visible brand wording lives in index.html and SVG sign lettering. The clinic address does not create a map: mapUrl safely links to a verified external map. The abstract map placeholder is clearly labeled and makes no location claim.
+Contact fields: phone (display-format phone string), address, directions (parking/public transit), kakaoUrl, naverUrl, mapUrl. Social fields: youtubeUrl, blogUrl, instagramUrl. The browser title is fixed to `지구별 동물병원 | EARTH STAR` in index.html and app.js; the configuration title field retains the unchanged Korean clinic name; visible brand wording lives in index.html and SVG sign lettering. The clinic address does not create a map: mapUrl safely links to a verified external map. The abstract map placeholder is clearly labeled and makes no location claim.
 
 images.exterior and images.interior support src, alt, isIllustration. To replace artwork, add licensed clinic photos in this same root folder, update src and descriptive alt, and set isIllustration:false. The hero label changes automatically. Also replace the separate hospital-introduction image in index.html and its adjacent illustration label. Update the footer illustration disclosure once all images are verified photos. Use a similar 3:2 aspect ratio; CSS crops responsively. Never label an illustration as a real photograph.
 

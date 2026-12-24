@@ -1,6 +1,6 @@
 /* Only publish verified clinic information. Empty values keep contact actions unavailable.
    Replace exterior.svg/interior.svg with licensed clinic photos, update imageAlt and isIllustration. */
-window.JIGU_CONFIG = {
+window.EARTHSTAR_CONFIG = {
   title: '지구별 동물병원',
   contact: { phone: '', address: '', directions: '', kakaoUrl: '', naverUrl: '', mapUrl: '' },
   social: { youtubeUrl: '', blogUrl: '', instagramUrl: '' },
