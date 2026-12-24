@@ -161,6 +161,4 @@ body.nav-drawer-open{overflow:hidden}
  :is(a[href],button,summary):not(:disabled,[aria-disabled=true]):active{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2728%27%3E%3Cpath%20d%3D%27M3%202.5V20.3L7.4%2016.3L10.3%2023.2L13.6%2021.8L10.7%2015H16.6Z%27%20fill%3D%27%23f2b91d%27%20stroke%3D%27%23a5812f%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%271%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 3 2,pointer!important}
 }
 :is(a,button,summary){-webkit-tap-highlight-color:transparent}
-.star-trace{position:fixed;z-index:2147483000;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;overflow:visible;fill:#dba935;stroke:#c9a85a;stroke-width:.6;opacity:0}
-.star-trace circle{stroke:none}
-.star-trace path{fill:none;stroke-opacity:.55}
+.star-trace{position:fixed;z-index:2147483000;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;overflow:visible;fill:#dba935}
