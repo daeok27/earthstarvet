@@ -1,6 +1,6 @@
 # 지구별 동물병원 · Jigu Animal Hospital
 
-A warm, responsive Korean static homepage. No framework, dependency, build step, analytics, remote fonts, tracking, music, or audio. The clinic exterior/interior SVG hero remains unchanged and explicitly marked as concept artwork. The special-animal photo banner uses original AI-generated brand imagery, explicitly not actual clinic patients.
+A warm, responsive Korean static homepage. No framework, dependency, build step, analytics, remote fonts, tracking, music, or audio. The clinic exterior/interior SVG hero remains unchanged and explicitly marked as concept artwork. The dedicated dog/cat photo cards and retained special-animal photo banner use original AI-generated brand imagery, explicitly not actual clinic patients.
 
 ## Preview
 
@@ -15,9 +15,11 @@ Upload these flat root files to the repository root. Import repository into Verc
 - index.html: Korean semantic page with skip link, anchor navigation, FAQs and contact placeholders
 - styles.css: responsive cream/sage/forest styling, reduced-motion support, safe-area mobile contact bar
 - app.js: mobile navigation, separate manual clinic-space and special-animal image selectors, and safe contact activation
-- config.js: window.JIGU_CONFIG, centralized title, phone, address, directions, channel URLs, hero image settings, and exoticImages asset configuration
+- config.js: window.JIGU_CONFIG, centralized title, phone, address, directions, channel URLs, hero image settings, companionImages, and exoticImages asset configuration
 - exterior.svg: original exterior concept illustration with 지구별 sign
 - interior.svg: original plant-filled interior concept illustration
+- companion-dog.webp, companion-dog-960.webp, companion-dog-640.webp: original AI garden-dog brand photo and responsive variants
+- companion-cat.webp, companion-cat-960.webp, companion-cat-640.webp: original AI sunny-window cat brand photo and responsive variants
 - exotic-rabbit.webp, exotic-rabbit-960.webp, exotic-rabbit-640.webp: original AI rabbit brand image and responsive variants
 - exotic-parrot.webp, exotic-parrot-960.webp, exotic-parrot-640.webp: original AI parrot brand image and responsive variants
 - exotic-tortoise.webp, exotic-tortoise-960.webp, exotic-tortoise-640.webp: original AI tortoise brand image and responsive variants
@@ -62,3 +64,15 @@ Asset handoff: supply all nine WebP files listed above in the same flat root fol
 Desktop: a solid cream editorial text panel takes 34% of the banner, with a distinct large photographic panel on the right (66%). Text is never overlaid on photography, and the composition does not depend on negative space. At 1000px and below, copy is above a 16:10 image, never on an animal’s face. The fixed photo wrapper prevents layout shifts as image dimensions change. Rabbit uses object-position:75% center, parrot 35% center, and tortoise 50% center. Rabbit and tortoise use object-fit:cover; parrot uses contain so its head and full tail are never cropped (subtle sage matte may appear). The banner has no image transitions, and the existing reduced-motion rules are preserved.
 
 QA handoff: at 360 / 390 / 768 / 1440px confirm no horizontal overflow, legible copy, full 44px button targets, animal framing and no face overlap. Test all three choices with pointer and keyboard, aria-pressed state, text announcements, responsive candidate loading, and lazy-load behavior. Recheck existing mobile menu, FAQ, contact placeholders, hero switches and noindex without changing them.
+
+## Balanced companion-first structure
+
+Page order: original clinic-space hero → dedicated #companions dog/cat section → #care general visit-preparation/service guide → #friends small/exotic species banner and three categories → hospital introduction, notes, FAQ, directions. The clinic-space hero artwork and two manual controls are unchanged. The large exotic banner and its three manual choices remain intact; its tiny duplicate dog/cat cards are removed. #friends now has exactly three equally sized desktop categories: small mammals, birds, reptiles.
+
+The header has only four primary links: 병원소개 / 진료안내 / 케어노트 / 오시는 길. 진료안내 points to #companions. Its clearly labeled 가족별 안내 group contains ordinary anchors to #dogs, #cats, #friends. There are no hidden-content tabs, dropdowns, or header submenus. All species content remains visible, including without JavaScript; native anchor targets have sticky-header offsets. The existing mobile menu closes on link selection or Escape.
+
+Two equal #companions cards show landscape images above independent dog/cat copy, with no overlay. They are two columns above 600px, one column on mobile. Each uses centered object-fit:contain in a 16:10 frame so animal heads and bodies are not cropped. Text only suggests preparing observations (dog age/activity/appetite; cat temperament/movement/appetite), never diagnoses or unverified treatments. Both plain visit-preparation links lead to #reservation. AI-brand-image disclosure and pending clinic-information notes remain visible.
+
+companionImages.dog / companionImages.cat in config.js support src, srcset, sizes, width, height, alt. HTML contains matching no-JavaScript fallback markup. Both native photos are 1586×992, with a matching 1586w native srcset descriptor in BOTH config.js and index.html. Keep these synchronized if assets are replaced. The 640w and 960w files must have those exact pixel widths. Sizes match half of the content width minus half of the 24px column gap, max 628px; mobile uses content width minus 36px. The parent provided the original generated assets. No image generation, upload, deploy, domain, or external dependency change was performed by this editing agent.
+
+Parent QA: confirm all six companion image files are present, exact dimensions match, images frame animals fully, and responsive currentSrc selects appropriately at 360/390/768/1440px. Recheck the four-link mobile menu, family jump links, visit links, original hero and exotic manual selectors, FAQ, disabled contacts/social links, noindex, horizontal overflow, and minimum 44px interactive targets. Informational mobile copy is at least 12px; decorative wordmark/overline exceptions are not medical or contact information.

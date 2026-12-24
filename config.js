@@ -8,6 +8,18 @@ window.JIGU_CONFIG = {
     exterior: { src: 'exterior.svg', alt: '지구별 동물병원 외관을 상상해 그린 건축 일러스트', isIllustration: true },
     interior: { src: 'interior.svg', alt: '식물과 따뜻한 채광이 있는 대기 공간 콘셉트 일러스트', isIllustration: true }
   },
+  /* Original AI brand imagery, not actual patients. Native photos are 1586 × 992.
+     Keep width/height and srcset widths synchronized in config + HTML. */
+  companionImages: {
+    dog: { src: 'companion-dog.webp', width: 1586, height: 992,
+      srcset: 'companion-dog-640.webp 640w, companion-dog-960.webp 960w, companion-dog.webp 1586w',
+      sizes: '(max-width: 600px) calc(100vw - 36px), (max-width: 850px) calc(50vw - 36px), (max-width: 1150px) calc(50vw - 44px), (max-width: 1392px) calc(50vw - 68px), 628px',
+      alt: '초록 정원에서 편안히 쉬는 강아지의 AI 생성 브랜드 이미지' },
+    cat: { src: 'companion-cat.webp', width: 1586, height: 992,
+      srcset: 'companion-cat-640.webp 640w, companion-cat-960.webp 960w, companion-cat.webp 1586w',
+      sizes: '(max-width: 600px) calc(100vw - 36px), (max-width: 850px) calc(50vw - 36px), (max-width: 1150px) calc(50vw - 44px), (max-width: 1392px) calc(50vw - 68px), 628px',
+      alt: '따뜻한 햇살이 드는 실내 창가에 앉은 고양이의 AI 생성 브랜드 이미지' }
+  },
   /* Original AI brand imagery, never actual clinic patients or proof of care availability.
      Keep native/960/640 variants together in the flat root folder. */
   exoticImages: {

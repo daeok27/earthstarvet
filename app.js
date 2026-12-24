@@ -35,6 +35,17 @@
   const setView = view => { const entry = (config.images || {})[view]; if (!entry || !entry.src) return; image.src = entry.src; image.alt = entry.alt || (view === 'exterior' ? '병원 외관' : '병원 공간'); disclaimer.textContent = entry.isIllustration !== false ? '공간 콘셉트 일러스트 · 실제 사진 준비 중' : '지구별 동물병원 · ' + (view === 'exterior' ? '외관' : '공간'); imageCaption.textContent = view === 'exterior' ? '조금 더 편안한 만남을 생각합니다.' : '가족을 기다리는 따뜻한 공간.'; imageNumber.textContent = view === 'exterior' ? '01 / 02' : '02 / 02'; document.querySelectorAll('[data-view]').forEach(button => { const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); }); };
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   setView('exterior');
+  // Static species cards stay visible; this only applies the parent-provided image assets.
+  document.querySelectorAll('[data-companion]').forEach(photo => {
+    const entry = (config.companionImages || {})[photo.dataset.companion];
+    if (!entry || !entry.src) return;
+    photo.width = entry.width || 1586;
+    photo.height = entry.height || 992;
+    if (entry.sizes) photo.sizes = entry.sizes;
+    photo.srcset = entry.srcset || '';
+    photo.src = entry.src;
+    photo.alt = entry.alt || 'AI 생성 동물 브랜드 이미지 · 실제 환자 사진이 아닙니다';
+  });
   const exoticPhoto = document.querySelector('#exotic-photo');
   const exoticCategory = document.querySelector('#exotic-category');
   const exoticDescription = document.querySelector('#exotic-description');
