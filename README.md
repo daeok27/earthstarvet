@@ -4,7 +4,7 @@ A warm, responsive Korean static homepage. No framework, dependency, build step,
 
 ## Preview
 
-Open index.html directly in a browser. CSS, images, configuration, navigation, mobile menu, manual image switching, and FAQ work without a server or network. Alternatively serve this folder with any existing static server. No installation required. Intended widths: 360, 390, 768, 1440px. Parent handles browser QA and deployment.
+Open index.html directly in a browser. CSS, images, configuration, navigation, mobile menu, manual image switching, and FAQ work without a server or network. Alternatively serve this folder with any existing static server. No installation required. Intended widths: 360, 390, 768, 1024, 1100, 1101, 1440px. Parent handles browser QA and deployment.
 
 ## Deploy to Vercel
 
@@ -14,7 +14,7 @@ Upload these flat root files to the repository root. Import repository into Verc
 
 - index.html: Korean semantic page with skip link, anchor navigation, FAQs and contact placeholders
 - styles.css: responsive cream/sage/forest styling, reduced-motion support, safe-area mobile contact bar
-- app.js: mobile navigation, separate manual clinic-space and special-animal image selectors, and safe contact activation
+- app.js: desktop flyouts, modal mobile drawer and accordion navigation, separate manual clinic-space and special-animal image selectors, and safe contact activation
 - config.js: window.JIGU_CONFIG, centralized title, phone, address, directions, channel URLs, hero image settings, companionImages, and exoticImages asset configuration
 - exterior.svg: original exterior concept illustration with 지구별 sign
 - interior.svg: original plant-filled interior concept illustration
@@ -53,7 +53,7 @@ images.exterior and images.interior support src, alt, isIllustration. To replace
 
 ## Accessibility / behavior notes
 
-Mobile menu uses aria-expanded and aria-controls, closes on link selection or Escape, and returns focus to its button on Escape. The image choices are semantic pressed-state buttons, manual only. FAQ uses native details/summary. Pending contact placeholders have aria-disabled and no href. No autoplay, carousel timer, missing external assets, or modal dialog is used. Primary action targets are at least 44px. CSS honors prefers-reduced-motion. Header and footer disclose pending details rather than implying active booking or unverified care.
+Navigation uses real disclosure buttons with aria-expanded/aria-controls. See the left-navigation behavior section below. The image choices are semantic pressed-state buttons, manual only. FAQ uses native details/summary. Pending contact placeholders have aria-disabled and no href. No autoplay, carousel timer, missing external assets or external navigation library is used. The mobile navigation is a modal drawer. Primary action targets are at least 44px. CSS honors prefers-reduced-motion. Header and footer disclose pending details rather than implying active booking or unverified care.
 
 ## Special-animal photo banner
 
@@ -69,10 +69,22 @@ QA handoff: at 360 / 390 / 768 / 1440px confirm no horizontal overflow, legible 
 
 Page order: original clinic-space hero → dedicated #companions dog/cat section → #care general visit-preparation/service guide → #friends small/exotic species banner and three categories → hospital introduction, notes, FAQ, directions. The clinic-space hero artwork and two manual controls are unchanged. The large exotic banner and its three manual choices remain intact; its tiny duplicate dog/cat cards are removed. #friends now has exactly three equally sized desktop categories: small mammals, birds, reptiles.
 
-The header has only four primary links: 병원소개 / 진료안내 / 케어노트 / 오시는 길. 진료안내 points to #companions. Its clearly labeled 가족별 안내 group contains ordinary anchors to #dogs, #cats, #friends. There are no hidden-content tabs, dropdowns, or header submenus. All species content remains visible, including without JavaScript; native anchor targets have sticky-header offsets. The existing mobile menu closes on link selection or Escape.
+The navigation has only four primary disclosure groups: 병원소개 / 진료안내 / 케어노트 / 오시는 길. Their sublinks point to existing visible sections; no medical content is hidden behind navigation tabs. The separate 가족별 안내 links in #companions remain ordinary anchors to #dogs, #cats, #friends. Native anchor targets account for the desktop rail or compact mobile header.
 
 Two equal #companions cards show landscape images above independent dog/cat copy, with no overlay. They are two columns above 600px, one column on mobile. Each uses centered object-fit:contain in a 16:10 frame so animal heads and bodies are not cropped. Text only suggests preparing observations (dog age/activity/appetite; cat temperament/movement/appetite), never diagnoses or unverified treatments. Both plain visit-preparation links lead to #reservation. AI-brand-image disclosure and pending clinic-information notes remain visible.
 
-companionImages.dog / companionImages.cat in config.js support src, srcset, sizes, width, height, alt. HTML contains matching no-JavaScript fallback markup. Both native photos are 1586×992, with a matching 1586w native srcset descriptor in BOTH config.js and index.html. Keep these synchronized if assets are replaced. The 640w and 960w files must have those exact pixel widths. Sizes match half of the content width minus half of the 24px column gap, max 628px; mobile uses content width minus 36px. The parent provided the original generated assets. No image generation, upload, deploy, domain, or external dependency change was performed by this editing agent.
+companionImages.dog / companionImages.cat in config.js support src, srcset, sizes, width, height, alt. HTML contains matching no-JavaScript fallback markup. Both native photos are 1586×992, with a matching 1586w native srcset descriptor in BOTH config.js and index.html. Keep these synchronized if assets are replaced. The 640w and 960w files must have those exact pixel widths. Sizes match half of the content width minus half of the 24px column gap, max 628px; mobile uses content width minus 36px. At 1101px and wider the estimate also subtracts the 220px rail. The parent provided the original generated assets. No image generation, upload, deploy, domain, or external dependency change was performed by this editing agent.
 
 Parent QA: confirm all six companion image files are present, exact dimensions match, images frame animals fully, and responsive currentSrc selects appropriately at 360/390/768/1440px. Recheck the four-link mobile menu, family jump links, visit links, original hero and exotic manual selectors, FAQ, disabled contacts/social links, noindex, horizontal overflow, and minimum 44px interactive targets. Informational mobile copy is at least 12px; decorative wordmark/overline exceptions are not medical or contact information.
+
+## Left navigation and responsive layout
+
+At 1101px and wider, a fixed 220px cream sidebar contains the existing brand, four primary group buttons and the verified/pending contact footer. The right-side page (including the top strip, main and footer) is offset once by body padding. Opening a group overlays a 230px dark forest-green (#173f31) full-height panel alongside the sidebar; it never pushes content again. The sidebar list and flyout scroll independently on short viewports. Menus start closed. Pointer hover (fine-pointer devices only), keyboard focus and click open one group at a time. The pointer can pass directly into the adjacent flyout; a short leave delay avoids accidental dismissal. Escape closes the panel and returns focus to its trigger without reopening it. Clicking outside or following a sublink closes the panel. Standard Tab/Shift+Tab follows button/link DOM order; this is ordinary website navigation, not an application menubar.
+
+At 1100px and below, the rail is replaced by a compact sticky header and menu toggle. Its left-edge drawer is a modal dialog with a visible close button, dimmed backdrop, focus containment and inert background content. The four group buttons expand dark inline accordion panels (one at a time); there is no horizontal flyout on touch layouts. Closed panels use hidden; the closed drawer is hidden and inert. Escape, backdrop click and link selection close the drawer. Escape/close/backdrop restore focus to the toggle. Links move focus to the actual destination and keep native anchor scrolling. Changing the responsive breakpoint clears open state and restores nonmodal desktop behavior. Body scroll is locked only while the mobile drawer is open. All primary and submenu controls have at least 44px targets, visible focus states and reduced-motion support.
+
+Existing-content anchors: 병원소개 #about / 공간안내 #home / 첫방문안내 #faq; 강아지 #dogs / 고양이 #cats / 특수동물 #friends / 건강검진·방문준비 #care; 케어노트 #notes / SNS 채널 #social; 위치·주차 #visit / 진료시간 #hours / 상담·예약 #reservation. #faq, #social and #hours were added to the existing FAQ section, social container and pending-hours definition row, not empty/new sections. No actual phone, address, hours, service promise or social URL was introduced.
+
+Image sizes: HTML and companionImages sizes are synchronized for the 220px desktop rail. The exotic photo sizes also accounts for its 66% desktop photo column and stacked layout at 1000px and below. Hero imagery, medical copy, page order, image selectors, FAQ and noindex remain unchanged.
+
+Editing-agent validation: app.js and config.js JavaScript syntax parsing; unique IDs; all internal anchors and aria-controls resolve; exactly four primary groups and 12 submenu links; preserved nonnavigation content except the three existing-content IDs and responsive sizes. Parent must run actual browser QA at 360/390/768/1024/1100/1101/1440px, including no overflow, short-height scrolling, keyboard focus and Escape, hover transit, click/outside close, mobile modal/inert/focus behavior, all image choices, FAQ, inactive contacts/social and noindex. No upload, deployment, domain or other project files were touched.

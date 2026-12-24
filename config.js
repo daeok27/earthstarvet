@@ -13,11 +13,11 @@ window.JIGU_CONFIG = {
   companionImages: {
     dog: { src: 'companion-dog.webp', width: 1586, height: 992,
       srcset: 'companion-dog-640.webp 640w, companion-dog-960.webp 960w, companion-dog.webp 1586w',
-      sizes: '(max-width: 600px) calc(100vw - 36px), (max-width: 850px) calc(50vw - 36px), (max-width: 1150px) calc(50vw - 44px), (max-width: 1392px) calc(50vw - 68px), 628px',
+      sizes: '(max-width: 600px) calc(100vw - 36px), (max-width: 850px) calc(50vw - 36px), (max-width: 1100px) calc(50vw - 44px), (max-width: 1612px) calc(50vw - 178px), 628px',
       alt: '초록 정원에서 편안히 쉬는 강아지의 AI 생성 브랜드 이미지' },
     cat: { src: 'companion-cat.webp', width: 1586, height: 992,
       srcset: 'companion-cat-640.webp 640w, companion-cat-960.webp 960w, companion-cat.webp 1586w',
-      sizes: '(max-width: 600px) calc(100vw - 36px), (max-width: 850px) calc(50vw - 36px), (max-width: 1150px) calc(50vw - 44px), (max-width: 1392px) calc(50vw - 68px), 628px',
+      sizes: '(max-width: 600px) calc(100vw - 36px), (max-width: 850px) calc(50vw - 36px), (max-width: 1100px) calc(50vw - 44px), (max-width: 1612px) calc(50vw - 178px), 628px',
       alt: '따뜻한 햇살이 드는 실내 창가에 앉은 고양이의 AI 생성 브랜드 이미지' }
   },
   /* Original AI brand imagery, never actual clinic patients or proof of care availability.

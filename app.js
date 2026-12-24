@@ -1,13 +1,171 @@
 'use strict';
 (() => {
   const config = window.JIGU_CONFIG || {};
+  // One navigation tree: desktop overlay flyouts, mobile modal accordion drawer.
   const menuButton = document.querySelector('.menu-toggle');
+  const header = document.querySelector('.site-header');
+  const drawer = document.querySelector('#navigation-drawer');
   const navigation = document.querySelector('#main-nav');
-  const closeMenu = () => { menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', '메뉴 열기'); navigation.classList.remove('is-open'); };
-  menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); navigation.classList.toggle('is-open', open); });
-  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); } });
-  window.addEventListener('resize', () => { if (window.innerWidth > 850) closeMenu(); });
+  const backdrop = document.querySelector('.nav-backdrop');
+  const drawerClose = document.querySelector('.drawer-close');
+  const desktopQuery = window.matchMedia('(min-width: 1101px)');
+  const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const groups = [...navigation.querySelectorAll('.nav-group')];
+  const background = [...document.body.children].filter(node =>
+    node !== header && node !== backdrop && !['SCRIPT', 'STYLE'].includes(node.tagName));
+  background.push(header.querySelector('.brand'), menuButton);
+  const previousInert = new Map();
+  let activeGroup = null;
+  let drawerOpen = false;
+  let hoverTimer;
+  let restoringGroupFocus = false;
+
+  const closeGroup = (restoreFocus = false) => {
+    window.clearTimeout(hoverTimer);
+    if (!activeGroup) return;
+    const trigger = activeGroup.querySelector('.nav-group-toggle');
+    trigger.setAttribute('aria-expanded', 'false');
+    activeGroup.querySelector('.nav-submenu').hidden = true;
+    activeGroup = null;
+    if (restoreFocus) {
+      restoringGroupFocus = true;
+      trigger.focus();
+      restoringGroupFocus = false;
+    }
+  };
+  const openGroup = group => {
+    window.clearTimeout(hoverTimer);
+    if (activeGroup === group) return;
+    closeGroup();
+    activeGroup = group;
+    group.querySelector('.nav-group-toggle').setAttribute('aria-expanded', 'true');
+    group.querySelector('.nav-submenu').hidden = false;
+  };
+  const setBackgroundInert = inert => {
+    if (inert) background.forEach(node => {
+      previousInert.set(node, node.inert);
+      node.inert = true;
+    });
+    else {
+      previousInert.forEach((value, node) => { node.inert = value; });
+      previousInert.clear();
+    }
+  };
+  const closeDrawer = (restoreFocus = true) => {
+    drawerOpen = false;
+    closeGroup();
+    drawer.classList.remove('is-open');
+    document.body.classList.remove('nav-drawer-open');
+    backdrop.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', '메뉴 열기');
+    setBackgroundInert(false);
+    drawer.hidden = !desktopQuery.matches;
+    drawer.inert = !desktopQuery.matches;
+    if (desktopQuery.matches) drawer.removeAttribute('aria-hidden');
+    else drawer.setAttribute('aria-hidden', 'true');
+    if (restoreFocus && !desktopQuery.matches) menuButton.focus();
+  };
+  const openDrawer = () => {
+    if (desktopQuery.matches || drawerOpen) return;
+    drawerOpen = true;
+    drawer.hidden = false;
+    drawer.inert = false;
+    drawer.removeAttribute('aria-hidden');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.classList.add('is-open');
+    document.body.classList.add('nav-drawer-open');
+    backdrop.hidden = false;
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-label', '메뉴 닫기');
+    drawerClose.focus();
+    setBackgroundInert(true);
+  };
+  const updateMode = () => {
+    const hadDrawerFocus = drawer.contains(document.activeElement);
+    closeDrawer(false);
+    if (desktopQuery.matches) {
+      drawer.removeAttribute('role');
+      drawer.removeAttribute('aria-modal');
+      if (hadDrawerFocus) groups[0].querySelector('button').focus();
+    } else {
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-modal', 'true');
+      if (hadDrawerFocus) menuButton.focus();
+    }
+  };
+  groups.forEach(group => {
+    const trigger = group.querySelector('.nav-group-toggle');
+    trigger.addEventListener('click', () => {
+      if (desktopQuery.matches) openGroup(group);
+      else if (activeGroup === group) closeGroup();
+      else openGroup(group);
+    });
+    group.addEventListener('pointerenter', () => {
+      if (desktopQuery.matches && hoverQuery.matches) openGroup(group);
+    });
+    group.addEventListener('pointerleave', () => {
+      if (!desktopQuery.matches || !hoverQuery.matches) return;
+      window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => {
+        if (activeGroup === group && !group.contains(document.activeElement)) closeGroup();
+      }, 180);
+    });
+    group.addEventListener('focusin', () => {
+      if (desktopQuery.matches && !restoringGroupFocus) openGroup(group);
+    });
+  });
+  navigation.addEventListener('focusout', () => {
+    window.setTimeout(() => {
+      if (desktopQuery.matches && !navigation.contains(document.activeElement)) closeGroup();
+    }, 0);
+  });
+  menuButton.addEventListener('click', () => drawerOpen ? closeDrawer() : openDrawer());
+  drawerClose.addEventListener('click', () => closeDrawer());
+  backdrop.addEventListener('click', () => closeDrawer());
+  drawer.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.hash.slice(1));
+      const hadMenuFocus = drawer.contains(document.activeElement);
+      closeDrawer(false);
+      // Move focus out of the hidden panel without suppressing native anchor scrolling.
+      if (target && hadMenuFocus) {
+        const previousTabindex = target.getAttribute('tabindex');
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        target.addEventListener('blur', () => {
+          if (previousTabindex === null) target.removeAttribute('tabindex');
+          else target.setAttribute('tabindex', previousTabindex);
+        }, { once: true });
+      }
+    });
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) {
+      if (drawerOpen) closeDrawer();
+      else closeGroup();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (drawerOpen) { event.preventDefault(); closeDrawer(); }
+      else if (activeGroup) { event.preventDefault(); closeGroup(true); }
+    }
+    if (event.key === 'Tab' && drawerOpen) {
+      const focusable = [...drawer.querySelectorAll('button, a[href], [tabindex="0"]')]
+        .filter(node => !node.disabled && node.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === drawer)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+  desktopQuery.addEventListener('change', updateMode);
+  updateMode();
   if (config.title) { document.title = config.title + ' | 모두 소중한 가족'; }
   const validHttps = value => { try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname ? url.href : null; } catch { return null; } };
   const contact = config.contact || {};
