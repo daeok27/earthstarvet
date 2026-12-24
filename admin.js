@@ -65,7 +65,7 @@
   }
   async function openEditor(){
     const live=await call('read');revision=live.revision;auth.replaceChildren();
-    window.startEditor(live.data,{upload,password,logout,preview,save:async data=>{if(!confirm('저장한 내용이 홈페이지에 공개됩니다. 개인정보와 사진 사용 권한을 확인하셨나요?'))throw Error('게시를 취소했습니다. 편집 내용은 유지됩니다.');const result=await call('save',{revision,data});revision=result.revision}});
+    window.startEditor(live.data,{upload,password,logout,preview,save:async data=>{if(!await askConfirm('홈페이지에 공개할까요?','저장하면 누구나 볼 수 있습니다. 환자·보호자 개인정보가 없는지, 사용해도 되는 사진인지 확인해 주세요.','저장하고 공개'))throw Error('아직 저장하지 않았습니다. 입력한 내용은 그대로 있습니다.');const result=await call('save',{revision,data});revision=result.revision}});
     if(setup){
       const banner=document.createElement('div');banner.id='owner-note';banner.textContent='아직 이 브라우저에서만 시작할 수 있어요. 브라우저 데이터를 지우기 전에 비밀번호를 설정하세요. ';
       const button=document.createElement('button');button.textContent='비밀번호 설정';button.onclick=()=>document.querySelector('#ed-password').click();banner.append(button);editor.prepend(banner);document.querySelector('#ed-password').textContent='비밀번호 설정';

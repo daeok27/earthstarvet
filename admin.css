@@ -85,3 +85,11 @@ body{margin:0;background:#f8f7ef;color:#203e33;font-family:"Pretendard Variable"
 @media(max-width:380px){
 .ed-wrap{width:calc(100% - 22px)}.ed-logo img{display:none}.ed-tools{padding-inline:9px;gap:5px}#editor .ed-tools button{padding-inline:8px;font-size:13px}#ed-status:before{display:none}.ed-body{padding-inline:12px}#editor .ed-actions button{padding-inline:8px}
 }
+.ed-ask{width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:28px;border:0;border-radius:20px;background:#fff;color:#203e33;box-shadow:0 24px 80px #1c3b2e40;word-break:keep-all;letter-spacing:-.02em}
+.ed-ask::backdrop{background:#17352a80}
+.ed-ask h2{margin:0 0 8px;font-size:20px;line-height:1.4;font-weight:700}
+.ed-ask p{margin:0 0 24px;font-size:15px;line-height:1.65;color:#5c6d63}
+.ed-ask-row{display:flex;gap:10px;justify-content:flex-end}
+.ed-ask button{font:inherit;font-size:15px;font-weight:600;min-height:46px;padding:8px 20px;border-radius:12px;border:1px solid #cdd7ce;background:#fff;color:inherit;cursor:pointer}
+.ed-ask .ed-ask-ok{background:#204d3d;border-color:#204d3d;color:#fff}
+.ed-ask button:focus-visible{outline:3px solid #ba833f;outline-offset:3px}

@@ -31,6 +31,18 @@
     ['사진', '가로형 사진을 권장합니다. 업로드한 사진은 저장해야 홈페이지에 반영됩니다.'],
     ['케어노트', '목록 위쪽부터 표시됩니다. 글을 펼쳐 수정하거나 화살표로 순서를 바꾸세요.']
   ];
+  // In-page dialog: browsers can silently suppress window.confirm(), which looked like a cancel.
+  window.askConfirm = (title, text, yes) => new Promise(resolve => {
+    const box = make('dialog','ed-ask'), row = make('div','ed-ask-row');
+    const no = make('button','','취소'), ok = make('button','ed-ask-ok',yes);
+    const heading = make('h2','',title);
+    heading.id = 'ed-ask-title'; box.setAttribute('aria-labelledby', heading.id);
+    no.type = ok.type = 'button';
+    no.onclick = () => box.close(); ok.onclick = () => box.close('yes');
+    box.addEventListener('close', () => { box.remove(); resolve(box.returnValue === 'yes'); });
+    row.append(no, ok); box.append(heading, make('p','',text), row);
+    document.body.append(box); box.showModal(); ok.focus();
+  });
   let session;
   window.startEditor = (data = {}, {save,upload,logout,password,preview}) => {
     session?.abort();
@@ -205,9 +217,9 @@
         summary.focus();
       };
       const up = button('↑ 위로', () => move(-1)), down = button('↓ 아래로', () => move(1));
-      const remove = button('글 삭제', () => {
+      const remove = button('글 삭제', async () => {
         if (pending) return message('사진 업로드가 끝난 뒤 삭제해 주세요.');
-        if (!confirm('이 글을 목록에서 삭제할까요? 저장하면 홈페이지에서도 삭제됩니다.')) return;
+        if (!await askConfirm('이 글을 삭제할까요?','변경사항을 저장하면 홈페이지에서도 사라집니다.','삭제') || !posts.includes(row)) return;
         const i = posts.indexOf(row); posts.splice(i,1); node.remove(); order(); refresh();
         (posts[i]?.summary || posts[i-1]?.summary || add).focus();
       },'ed-danger');
@@ -267,8 +279,8 @@
     on(window,'beforeunload',e => {
       if (dirty() || pending || saving) { e.preventDefault(); e.returnValue = true; }
     });
-    on(logoutBtn,'click', () => {
-      if (dirty() && !confirm('저장하지 않은 변경사항이 사라집니다. 로그아웃할까요?')) return;
+    on(logoutBtn,'click', async () => {
+      if (dirty() && !await askConfirm('로그아웃할까요?','저장하지 않은 변경사항이 사라집니다.','로그아웃')) return;
       session.abort(); logout();
     });
     on(passBtn,'click', () => {
