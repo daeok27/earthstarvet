@@ -1,4 +1,4 @@
-body{margin:0;background:#f8f7ef;color:#203e33;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+body{margin:0;background:#f8f7ef;color:#203e33;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 #editor{--green:#204d3d;--line:#dce2d7;--muted:#5c6d63;--error:#a33225;min-height:100vh;font-size:15px;line-height:1.6;letter-spacing:-.025em;overflow-wrap:anywhere;word-break:keep-all;padding-bottom:90px}
 #editor *,#editor *::before,#editor *::after{box-sizing:border-box;min-width:0}
 #editor [hidden],#editor[hidden]{display:none!important}
@@ -10,7 +10,7 @@ body{margin:0;background:#f8f7ef;color:#203e33;font-family:Pretendard,"Apple SD 
 #editor :where(input,textarea,select):focus{background:white;border-color:#527d63;outline:3px solid #cfe6d7}
 #editor [aria-invalid=true]{border-color:var(--error);outline-color:#f1d3c9}
 #editor :where(button,summary){cursor:pointer}
-#editor button{white-space:nowrap;min-height:42px;padding:8px 16px;border-radius:11px;background:#fff;border:1px solid #cdd7ce;font-size:14px;font-weight:650;transition:background .15s}
+#editor button{white-space:nowrap;min-height:42px;padding:8px 16px;border-radius:11px;background:#fff;border:1px solid #cdd7ce;font-size:14px;font-weight:600;transition:background .15s}
 #editor button:hover:not(:disabled){background:#ecf2e9}
 #editor button:disabled{opacity:.52;cursor:default}
 #editor button.ed-primary{background:var(--green);color:#fff;border-color:var(--green)}
@@ -20,7 +20,7 @@ body{margin:0;background:#f8f7ef;color:#203e33;font-family:Pretendard,"Apple SD 
 .ed-head{position:sticky;top:0;z-index:5;background:#fffef9;border-bottom:1px solid var(--line)}
 .ed-bar,.ed-logo,.ed-tools,.ed-account,.ed-row,.ed-actions,.ed-photo-line{display:flex;align-items:center;gap:10px}
 .ed-bar{min-height:82px;gap:20px}
-.ed-logo{font-size:18px;font-weight:750;letter-spacing:-.055em;line-height:1.3;margin-right:auto}
+.ed-logo{font-size:18px;font-weight:700;letter-spacing:-.035em;line-height:1.3;margin-right:auto}
 .ed-logo small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);margin-top:3px}
 .ed-account{gap:0;padding-right:14px;border-right:1px solid var(--line)}
 #editor .ed-account button{background:transparent;border:none;font-size:13px;color:var(--muted);padding:7px 9px}
@@ -30,26 +30,26 @@ body{margin:0;background:#f8f7ef;color:#203e33;font-family:Pretendard,"Apple SD 
 #ed-status.ed-dirty:before{background:#c58a38}
 .ed-layout{display:grid;grid-template-columns:220px minmax(0,810px);gap:clamp(28px,6vw,80px);padding-top:44px;align-items:start;justify-content:center}
 .ed-side{position:sticky;top:125px}
-#editor h1{font-size:19px;letter-spacing:-.045em;margin-bottom:22px}
+#editor h1{font-size:19px;letter-spacing:-.03em;margin-bottom:22px}
 #ed-nav{display:grid;gap:5px}
 #editor #ed-nav button{font-size:16px;padding:14px 18px;display:flex;align-items:center;gap:15px;border:none;background:none}
-#ed-nav span,.ed-number{font-size:12px;font-weight:550;letter-spacing:.08em;color:#738678}
+#ed-nav span,.ed-number{font-size:12px;font-weight:500;letter-spacing:.08em;color:#738678}
 #editor #ed-nav button:hover{background:#e7ecdf}
 #editor #ed-nav button[aria-current]{background:var(--green);color:#fff}
 #ed-nav button[aria-current] span{color:#bfdbc8}
 #editor .ed-side p{margin-top:22px;padding:19px 4px;border-top:1px solid #d9decf;font-size:13px;color:var(--muted);line-height:1.8}
 #ed-feedback{position:sticky;top:92px;z-index:3;background:#fff0e8;color:#932f1f;border:1px solid #eac3b6;border-radius:12px;padding:13px 19px;margin-bottom:14px;box-shadow:0 5px 18px #292a1710}
 #ed-feedback.ed-ok{background:#e4f1e4;color:#234e36;border-color:#bad8bc}
-#editor h2{font-size:30px;letter-spacing:-.05em;line-height:1.3;outline:none}
+#editor h2{font-size:30px;letter-spacing:-.03em;line-height:1.3;outline:none}
 #editor .ed-desc{color:var(--muted);margin:9px 0 25px;font-size:14px}
 #editor .ed-tip{color:var(--muted);font-size:13px;margin:-12px 0 20px}
 .ed-card{border:1px solid #e2e5d9;border-radius:20px;box-shadow:0 4px 16px #283f2c04;background:#fff;padding:28px 32px}
 .ed-card+.ed-card{margin-top:20px}
-#editor h3{font-size:19px;margin-bottom:20px;letter-spacing:-.045em}
+#editor h3{font-size:19px;margin-bottom:20px;letter-spacing:-.03em}
 .ed-row,.ed-photo-line{justify-content:space-between}
 .ed-row{margin-bottom:7px}
 .ed-field+.ed-field,.ed-split+.ed-field,.ed-body .ed-photo{margin-top:20px}
-.ed-field label,.ed-photo-line strong{font-size:14px;font-weight:650}
+.ed-field label,.ed-photo-line strong{font-size:14px;font-weight:600}
 .ed-count{font-size:12px;color:var(--muted);letter-spacing:.01em;font-variant-numeric:tabular-nums}
 #editor .ed-error{margin-top:6px;color:var(--error);font-size:14px}
 .ed-grid,.ed-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -80,7 +80,7 @@ body{margin:0;background:#f8f7ef;color:#203e33;font-family:Pretendard,"Apple SD 
 #ed-feedback{top:74px}#editor h2{font-size:25px}.ed-card{padding:22px}.ed-layout{gap:22px;padding-top:15px}.ed-wrap{width:calc(100% - 32px)}#editor :where(input,textarea,select){font-size:16px}#editor .ed-desc{margin-bottom:19px}.ed-post{padding:0}.ed-post summary{padding:18px;gap:11px}.ed-body{padding:0 18px 20px}.ed-post{scroll-margin:84px}#editor :where(input,textarea,select,summary,button){scroll-margin-block:90px}
 }
 @media(max-width:580px){
-.ed-grid{grid-template-columns:1fr}.ed-split{grid-template-columns:1fr;gap:14px}.ed-card{border-radius:16px}#ed-nav{gap:2px;margin-inline:-5px}#editor #ed-nav button{font-size:clamp(11px,3.25vw,14px);letter-spacing:-.045em}.ed-grid .ed-card,.ed-card:not(.ed-post){padding:18px}.ed-actions{gap:5px}#editor .ed-actions button{padding:8px 10px}
+.ed-grid{grid-template-columns:1fr}.ed-split{grid-template-columns:1fr;gap:14px}.ed-card{border-radius:16px}#ed-nav{gap:2px;margin-inline:-5px}#editor #ed-nav button{font-size:clamp(11px,3.25vw,14px);letter-spacing:-.03em}.ed-grid .ed-card,.ed-card:not(.ed-post){padding:18px}.ed-actions{gap:5px}#editor .ed-actions button{padding:8px 10px}
 }
 @media(max-width:380px){
 .ed-wrap{width:calc(100% - 22px)}.ed-logo img{display:none}.ed-tools{padding-inline:9px;gap:5px}#editor .ed-tools button{padding-inline:8px;font-size:13px}#ed-status:before{display:none}.ed-body{padding-inline:12px}#editor .ed-actions button{padding-inline:8px}
