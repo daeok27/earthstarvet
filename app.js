@@ -361,6 +361,18 @@
       if (text(data.bio)) copy('.director p', data.bio);
       else one('.director p').hidden = true;
     }
+    if (text(data.doctor2) || text(data.bio2)) {
+      const first = one('.director');
+      const second = first.cloneNode(true);
+      second.querySelector('img').src = 'icon-cat.svg';
+      second.querySelector('span').remove();
+      const name = second.querySelector('strong'), about = second.querySelector('p');
+      name.textContent = text(data.doctor2) || '원장';
+      about.textContent = text(data.bio2);
+      about.hidden = !about.textContent;
+      name.classList.add('managed-copy'); about.classList.add('managed-copy');
+      first.after(second);
+    }
     if (text(data.exotic)) {
       copy('#friends .section-fineprint', data.exotic);
       one('[data-faq=exotic]').textContent = '특수동물 진료 안내를 참고해 주세요. 방문 전 정확한 동물종을 알려 주시고 진료 가능 여부를 확인해 주세요.';

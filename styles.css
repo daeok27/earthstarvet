@@ -169,6 +169,8 @@ body.nav-drawer-open{overflow:hidden}
 .footer-brand small{margin-top:14px}
 .director-avatar{overflow:hidden}
 .director-avatar img{display:block;width:100%;height:100%}
+.director p[hidden]{display:none}
+.director+.director{margin-top:18px;padding-top:0;border-top:0}
 
 /* Yellow cursor on clickable items; press feedback itself lives in app.js. */
 @media(hover:hover) and (pointer:fine){

@@ -34,8 +34,8 @@ function str(x,max=500){if(x===undefined)return '';need(typeof x==='string'&&x.l
 function image(x){const s=str(x,100);need(!s||/^\/api\/cms\?image=[a-f0-9]{32}\.webp$/.test(s),'사진 형식을 확인해 주세요.');return s}
 function validate(input){
   need(isObject(input));const data={};
-  for(const key of 'phone address hours directions kakaoUrl naverUrl mapUrl youtubeUrl blogUrl instagramUrl heroIntro about doctor bio dog cat exotic notice business'.split(' ')){
-    const v=str(input[key],key==='phone'?30:key==='doctor'?80:500);if(!v)continue;
+  for(const key of 'phone address hours directions kakaoUrl naverUrl mapUrl youtubeUrl blogUrl instagramUrl heroIntro about doctor bio doctor2 bio2 dog cat exotic notice business'.split(' ')){
+    const v=str(input[key],key==='phone'?30:key.startsWith('doctor')?80:500);if(!v)continue;
     if(key==='phone')need(/^\+?[0-9(). -]+$/.test(v)&&/^\d{8,15}$/.test(v.replace(/\D/g,'')),'전화번호는 숫자 8~15자리로 입력해 주세요.');
     if(key.endsWith('Url')){let url;try{url=new URL(v)}catch{}need(/^https:\/\//i.test(v)&&url?.protocol==='https:'&&!url.username&&!url.password,'https://로 시작하는 정확한 링크를 입력해 주세요.')}
     data[key]=v;
