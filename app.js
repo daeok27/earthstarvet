@@ -405,7 +405,7 @@
   loadPublicContent().catch(() => { /* Keep static page usable offline. */ });
 })();
 
-// Press feedback: a small squeeze, a springy release and a few stars. Idle cost is zero.
+// Press feedback: a small squeeze and a faint constellation that is gone almost at once.
 (() => {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!Element.prototype.animate) return;
@@ -414,40 +414,51 @@
     return el && !el.disabled && el.getAttribute('aria-disabled') !== 'true' ? el : null;
   };
   let held = null;
+  let trace = null;
+  let pointer = '';
   const release = () => {
     if (!held) return;
     const { el, scale, press } = held;
     held = null;
-    el.animate([{ scale }, { scale: 1 + (1 - scale) * .6, offset: .45 }, { scale: 1 }], { duration: 280, easing: 'ease-out' });
+    el.animate([{ scale }, { scale: 1 + (1 - scale) * .35, offset: .55 }, { scale: 1 }], { duration: 130, easing: 'ease-out' });
     press.cancel();
+  };
+  const constellation = (x, y) => {
+    trace?.remove();
+    const make = (tag, attributes) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      return node;
+    };
+    const svg = trace = make('svg', { class: 'star-trace', viewBox: '-42 -42 84 84', 'aria-hidden': 'true' });
+    const start = Math.random() * 360;
+    // Five uneven points around the pointer, joined by an open hairline.
+    const points = [0, 58, 126, 190, 262].map(step => {
+      const angle = (start + step + Math.random() * 22) * Math.PI / 180;
+      const reach = 19 + Math.random() * 18;
+      return [(Math.cos(angle) * reach).toFixed(1), (Math.sin(angle) * reach).toFixed(1)];
+    });
+    svg.append(make('path', { d: 'M' + points.map(point => point.join(' ')).join('L') }));
+    points.forEach(([cx, cy], i) => svg.append(make('circle', { cx, cy, r: i % 2 ? 1.1 : 1.7 })));
+    svg.style.left = x + 'px';
+    svg.style.top = y + 'px';
+    document.body.append(svg);
+    svg.animate([{ opacity: 0, scale: .75 }, { opacity: .7, scale: .95, offset: .3 }, { opacity: 0, scale: 1 }], { duration: 220, easing: 'ease-out' }).onfinish = () => svg.remove();
   };
   document.addEventListener('pointerdown', event => {
     release();
+    pointer = event.pointerType;
     const el = target(event);
     if (!el || event.button || calm.matches) return;
     // About 10px narrower at any size, so wide cards do not lurch.
     const scale = Math.max(.92, 1 - 10 / Math.max(el.offsetWidth, 1));
-    held = { el, scale, press: el.animate([{ scale: 1 }, { scale }], { duration: 80, easing: 'ease-out', fill: 'forwards' }) };
+    held = { el, scale, press: el.animate([{ scale: 1 }, { scale }], { duration: 60, easing: 'ease-out', fill: 'forwards' }) };
+    if (event.pointerType === 'mouse') constellation(event.clientX, event.clientY);
   }, { passive: true });
   for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, release, { passive: true });
   window.addEventListener('blur', release);
+  // On touch, wait for a real tap so scrolling never draws stars.
   document.addEventListener('click', event => {
-    if (!event.detail || calm.matches || !target(event)) return;
-    for (let i = 0; i < 6; i++) {
-      const star = document.createElement('i');
-      star.className = i % 3 === 2 ? 'star-pop sage' : 'star-pop';
-      star.setAttribute('aria-hidden', 'true');
-      star.style.left = event.clientX + 'px';
-      star.style.top = event.clientY + 'px';
-      document.body.append(star);
-      const angle = (i * 60 - 90 + Math.random() * 24) * Math.PI / 180;
-      const reach = 30 + Math.random() * 16;
-      const to = 'translate(' + Math.cos(angle) * reach + 'px,' + Math.sin(angle) * reach + 'px)';
-      star.animate([
-        { transform: 'translate(0,0) scale(.3)', opacity: 1, easing: 'cubic-bezier(.15,.8,.3,1)' },
-        { transform: to + ' scale(1) rotate(70deg)', opacity: 1, offset: .6, easing: 'ease-in' },
-        { transform: to + ' scale(.2) rotate(130deg)', opacity: 0 }
-      ], { duration: 560 }).onfinish = () => star.remove();
-    }
+    if (event.detail && pointer !== 'mouse' && !calm.matches && target(event)) constellation(event.clientX, event.clientY);
   }, { capture: true });
 })();
