@@ -30,5 +30,17 @@
         }
       ]
     }
+  ],
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "regions": [
+    "icn1"
+  ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
   ]
 }
