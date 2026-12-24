@@ -167,63 +167,240 @@
   desktopQuery.addEventListener('change', updateMode);
   updateMode();
   document.title = '지구별 동물병원 | EARTH STAR';
-  const validHttps = value => { try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname ? url.href : null; } catch { return null; } };
-  const contact = config.contact || {};
-  const phone = typeof contact.phone === 'string' ? contact.phone.trim() : '';
-  const phoneDigits = phone.replace(/[\s().-]/g, '');
-  const phoneHref = /^\+?[0-9]{8,15}$/.test(phoneDigits) ? 'tel:' + phoneDigits : null;
-  if (phoneHref) document.querySelectorAll('[data-phone-label]').forEach(el => { el.textContent = phone; });
-  const destinations = { phone: phoneHref, kakao: validHttps(contact.kakaoUrl), naver: validHttps(contact.naverUrl), map: validHttps(contact.mapUrl) };
-  document.querySelectorAll('[data-contact]').forEach(link => {
-    const type = link.dataset.contact; const href = destinations[type];
-    if (!href) { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); return; }
-    link.href = href; link.setAttribute('aria-disabled', 'false');
-    if (type !== 'phone') { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-    const status = link.querySelector('.availability'); if (status) status.textContent = '바로 연결';
-    if (type === 'phone' && !link.querySelector('[data-phone-label]')) link.textContent = phone;
-    if (type === 'map') link.textContent = '지도에서 위치 보기 ↗';
-  });
-  if (contact.address) document.querySelector('[data-address]').textContent = contact.address;
-  if (contact.directions) document.querySelector('[data-directions]').textContent = contact.directions;
-  document.querySelectorAll('[data-social]').forEach(link => { const href = validHttps((config.social || {})[link.dataset.social + 'Url']); if (!href) return; link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.setAttribute('aria-disabled', 'false'); link.querySelector('.social-state').textContent = 'VISIT ↗'; });
-  const image = document.querySelector('#hero-image');
-  const imageCaption = document.querySelector('#visual-caption');
-  const disclaimer = document.querySelector('#image-disclaimer');
-  const imageNumber = document.querySelector('#visual-number');
-  const setView = view => { const entry = (config.images || {})[view]; if (!entry || !entry.src) return; image.src = entry.src; image.alt = entry.alt || (view === 'exterior' ? '병원 외관' : '병원 공간'); disclaimer.textContent = entry.isIllustration !== false ? '공간 콘셉트 일러스트 · 실제 사진 준비 중' : '지구별 동물병원 · ' + (view === 'exterior' ? '외관' : '공간'); imageCaption.textContent = view === 'exterior' ? '조금 더 편안한 만남을 생각합니다.' : '가족을 기다리는 따뜻한 공간.'; imageNumber.textContent = view === 'exterior' ? '01 / 02' : '02 / 02'; document.querySelectorAll('[data-view]').forEach(button => { const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); }); };
-  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
-  setView('exterior');
-  // Static species cards stay visible; this only applies the parent-provided image assets.
-  document.querySelectorAll('[data-companion]').forEach(photo => {
-    const entry = (config.companionImages || {})[photo.dataset.companion];
-    if (!entry || !entry.src) return;
-    photo.width = entry.width || 1586;
-    photo.height = entry.height || 992;
-    if (entry.sizes) photo.sizes = entry.sizes;
-    photo.srcset = entry.srcset || '';
-    photo.src = entry.src;
-    photo.alt = entry.alt || 'AI 생성 동물 브랜드 이미지 · 실제 환자 사진이 아닙니다';
-  });
-  const exoticPhoto = document.querySelector('#exotic-photo');
-  const exoticCategory = document.querySelector('#exotic-category');
-  const exoticDescription = document.querySelector('#exotic-description');
-  const exoticButtons = document.querySelectorAll('[data-exotic]');
-  // Manual selection only: no autoplay, transition, preload loop or extra image layers.
-  const setExotic = species => {
-    const entry = (config.exoticImages || {})[species];
-    if (!entry || !entry.src || !exoticPhoto) return;
-    exoticPhoto.width = entry.width || 1752;
-    exoticPhoto.height = entry.height || 897;
-    exoticPhoto.style.objectPosition = entry.objectPosition || '50% center';
-    exoticPhoto.style.objectFit = entry.objectFit || 'cover';
-    exoticPhoto.srcset = entry.srcset || '';
-    exoticPhoto.src = entry.src;
-    exoticPhoto.alt = entry.alt || 'AI 생성 동물 브랜드 이미지 · 실제 환자 사진이 아닙니다';
-    exoticCategory.textContent = entry.label || '';
-    exoticDescription.textContent = entry.description || '';
-    exoticButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.exotic === species)));
+
+  const one = selector => document.querySelector(selector);
+  const all = selector => document.querySelectorAll(selector);
+  const text = value => typeof value === 'string' ? value.trim() : '';
+  const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  const photoUrl = value => /^\/api\/cms\?image=[a-f0-9]{32}\.webp$/.test(text(value)) ? text(value) : '';
+  const node = (tag, value) => {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    return el;
   };
-  exoticButtons.forEach(button => button.addEventListener('click', () => setExotic(button.dataset.exotic)));
-  setExotic('rabbit');
-  document.querySelector('#year').textContent = String(new Date().getFullYear());
+  const copy = (selector, value) => {
+    const el = one(selector);
+    if (text(value)) {
+      el.textContent = text(value);
+      el.classList.add('managed-copy');
+    }
+  };
+  const photos = Object.create(null);
+  const labels = { exterior:'병원 외관', interior:'병원 내부', dog:'강아지', cat:'고양이', rabbit:'토끼', parrot:'조류', tortoise:'파충류' };
+  const aiCaption = one('.companion-image-caption').textContent;
+  const aboutImage = one('.about-art img');
+  const defaultInterior = {src:aboutImage.getAttribute('src'), alt:aboutImage.alt};
+  const illustration = one('#image-disclaimer').textContent;
+  const defaultCredit = one('.space-credit').cloneNode(true);
+  let view = 'exterior';
+  let species = 'rabbit';
+
+  // Restore the static asset and its own credit if an uploaded file is unavailable.
+  function showPhoto(img, key, fallback) {
+    const url = photos[key];
+    img.onerror = url ? () => {
+      if (img.getAttribute('src') !== url || photos[key] !== url) return;
+      delete photos[key];
+      refreshPhotos();
+    } : null;
+    if (url || !fallback.srcset) img.removeAttribute('srcset');
+    else img.srcset = fallback.srcset;
+    if (fallback.sizes) img.sizes = fallback.sizes;
+    img.alt = url ? labels[key] + ' 사진' : fallback.alt;
+    img.src = url || fallback.src;
+  }
+  function setView(key) {
+    const entry = config.images?.[key];
+    if (!entry) return;
+    view = key;
+    showPhoto(one('#hero-image'), key, entry);
+    const outside = key === 'exterior';
+    one('#image-disclaimer').textContent = photos[key] || entry.isIllustration === false
+      ? '지구별 동물병원 · ' + (outside ? '외관' : '공간') : illustration;
+    one('#visual-caption').textContent = outside ? '조금 더 편안한 만남을 생각합니다.' : '가족을 기다리는 따뜻한 공간.';
+    one('#visual-number').textContent = outside ? '01 / 02' : '02 / 02';
+    all('[data-view]').forEach(button => {
+      const active = button.dataset.view === key;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function setExotic(key) {
+    const entry = config.exoticImages?.[key];
+    if (!entry) return;
+    species = key;
+    const img = one('#exotic-photo');
+    img.width = entry.width;
+    img.height = entry.height;
+    img.style.objectPosition = photos[key] ? 'center' : entry.objectPosition;
+    img.style.objectFit = photos[key] ? 'contain' : entry.objectFit || 'cover';
+    showPhoto(img, key, entry);
+    one('.exotic-banner figcaption').textContent = photos[key] ? labels[key] + ' · 동물종 안내 사진' : aiCaption;
+    one('#exotic-category').textContent = entry.label;
+    one('#exotic-description').textContent = entry.description;
+    all('[data-exotic]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.exotic === key)));
+  }
+  function refreshPhotos() {
+    setView(view);
+    setExotic(species);
+    showPhoto(aboutImage, 'interior', defaultInterior);
+    one('.about-art .image-disclaimer').textContent = photos.interior ? '지구별 동물병원 · 공간' : illustration;
+    const credit = one('.space-credit');
+    if (!photos.interior && !photos.exterior) credit.replaceWith(defaultCredit.cloneNode(true));
+    else if (photos.interior && photos.exterior) credit.replaceChildren();
+    else credit.replaceChildren(document.createElement('br'), (photos.interior ? '외관' : '실내') + ' 이미지는 공간 콘셉트 일러스트입니다.');
+    all('[data-companion]').forEach(img => {
+      const key = img.dataset.companion;
+      const entry = config.companionImages?.[key];
+      if (entry) showPhoto(img, key, entry);
+    });
+    const defaults = ['dog','cat'].filter(key => !photos[key]);
+    one('.companion-image-caption').textContent = defaults.length === 2 ? aiCaption :
+      defaults.length ? labels[defaults[0]] + ' 이미지: ' + aiCaption : '강아지 · 고양이 안내 사진';
+  }
+  all('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+  all('[data-exotic]').forEach(button => button.addEventListener('click', () => setExotic(button.dataset.exotic)));
+  refreshPhotos();
+  one('#year').textContent = String(new Date().getFullYear());
+
+  function renderLinks(data) {
+    const validHttps = value => { try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname ? url.href : null; } catch { return null; } };
+    const contact = { ...config.contact };
+    for (const key of ['phone', 'kakaoUrl', 'naverUrl', 'mapUrl']) {
+      if (text(data[key])) contact[key] = text(data[key]);
+    }
+    const phone = typeof contact.phone === 'string' ? contact.phone.trim() : '';
+    const phoneDigits = phone.replace(/[\s().-]/g, '');
+    const phoneHref = /^\+?[0-9]{8,15}$/.test(phoneDigits) && phone.length <= 24 ? 'tel:' + phoneDigits : null;
+    if (phoneHref) document.querySelectorAll('[data-phone-label]').forEach(el => { el.textContent = phone; });
+    const destinations = { phone: phoneHref, kakao: validHttps(contact.kakaoUrl), naver: validHttps(contact.naverUrl), map: validHttps(contact.mapUrl) };
+    document.querySelectorAll('[data-contact]').forEach(link => {
+      const type = link.dataset.contact; const href = destinations[type];
+      if (!href) { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); return; }
+      link.href = href; link.setAttribute('aria-disabled', 'false');
+      if (type !== 'phone') { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      const status = link.querySelector('.availability'); if (status) status.textContent = '바로 연결';
+      if (type === 'phone' && !link.querySelector('[data-phone-label]')) link.textContent = phone;
+      if (type === 'map') link.textContent = '지도에서 위치 보기 ↗';
+    });
+    if (contact.address) document.querySelector('[data-address]').textContent = contact.address;
+    if (contact.directions) document.querySelector('[data-directions]').textContent = contact.directions;
+    document.querySelectorAll('[data-social]').forEach(link => { const href = validHttps(text(data[link.dataset.social + 'Url']) || (config.social || {})[link.dataset.social + 'Url']); if (!href) return; link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.setAttribute('aria-disabled', 'false'); link.querySelector('.social-state').textContent = 'VISIT ↗'; });
+    const channels = [phoneHref && '전화 상담', destinations.kakao && '카카오톡 상담', destinations.naver && '네이버 예약'].filter(Boolean);
+    if (channels.length || text(data.hours)) {
+      one('.reservation-note').textContent = '365일 대표원장 근무 안내는 24시간 진료를 의미하지 않습니다.';
+      one('[data-faq=hours]').textContent = '아닙니다. 365일 대표원장 근무와 진료시간은 다릅니다. 내원 전 진료시간과 예약 가능 여부를 확인해 주세요.';
+    }
+    if (channels.length) {
+      one('[data-faq=contact]').textContent = '상담·예약 안내에서 ' + channels.join(' 또는 ') + ' 채널을 이용해 주세요. 방문 전 예약 가능 여부를 확인해 주세요.';
+    }
+    if (channels.length || text(data.dog) || text(data.cat)) {
+      one('.companion-pending').textContent = '아이에게 필요한 진료 항목과 예약 가능 여부는 내원 전 병원에 확인해 주세요.';
+    }
+    if (destinations.map) {
+      one('.map-placeholder').setAttribute('aria-label', '위치 안내용 그림입니다. 실제 위치는 지도에서 위치 보기 링크를 이용해 주세요.');
+      one('.map-center strong').textContent = '지구별 동물병원';
+      one('.map-center p').textContent = '정확한 위치는 지도 링크에서 확인해 주세요.';
+    }
+    if (destinations.map || text(data.address) || text(data.hours) || text(data.directions)) {
+      one('.visit-subtitle').textContent = '출발 전 위치와 진료시간을 확인해 주세요.';
+    }
+  }
+
+  function renderPosts(posts) {
+    if (!Array.isArray(posts)) return;
+    const list = document.createElement('div');
+    list.className = 'care-posts';
+    for (const post of posts) {
+      if (!record(post) || !text(post.title)) continue;
+      const item = document.createElement('details');
+      const summary = document.createElement('summary');
+      const category = ['병원소식','건강가이드','진료사례'].includes(post.category) ? post.category : '케어노트';
+      const title = node('strong', text(post.title));
+      const date = text(post.date);
+      const time = document.createElement('time');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        time.dateTime = date;
+        time.textContent = date.replaceAll('-', '.');
+      }
+      const icon = node('span', '+');
+      icon.setAttribute('aria-hidden','true');
+      summary.append(node('small', category), title, time, icon);
+      item.append(summary);
+      const content = document.createElement('div');
+      if (text(post.body)) content.append(node('p', text(post.body)));
+      const url = photoUrl(post.image);
+      if (url) {
+        const img = document.createElement('img');
+        img.alt = text(post.title) + ' 관련 사진';
+        img.loading = 'lazy';
+        img.onerror = () => img.remove();
+        item.addEventListener('toggle', () => { if (item.open && !img.hasAttribute('src')) img.src = url; });
+        content.append(img);
+      }
+      item.append(content);
+      list.append(item);
+    }
+    if (list.childElementCount) one('.notes-empty').replaceWith(list);
+  }
+
+  function render(data) {
+    if (!record(data)) return;
+    renderLinks(data);
+    all('[data-copy]').forEach(el => copy('[data-copy=' + el.dataset.copy + ']', data[el.dataset.copy]));
+    copy('.hero-intro', data.heroIntro);
+    copy('#hours dd', data.hours);
+    copy('[data-address]', data.address);
+    copy('[data-directions]', data.directions);
+    if (text(data.notice)) {
+      copy('.clinic-notice p', data.notice);
+      one('.clinic-notice').hidden = false;
+    }
+    if (text(data.doctor) || text(data.bio)) {
+      copy('.director strong', text(data.doctor) || '대표원장');
+      if (text(data.bio)) copy('.director p', data.bio);
+      else one('.director p').hidden = true;
+    }
+    if (text(data.exotic)) {
+      copy('#friends .section-fineprint', data.exotic);
+      one('[data-faq=exotic]').textContent = '특수동물 진료 안내를 참고해 주세요. 방문 전 정확한 동물종을 알려 주시고 진료 가능 여부를 확인해 주세요.';
+    }
+    if (text(data.dog) || text(data.cat) || text(data.exotic)) {
+      one('.services > div:first-child p').textContent = '아이의 상태에 따라 필요한 진료와 검사 항목이 달라질 수 있습니다.';
+    }
+    if (record(data.photos)) {
+      for (const key of Object.keys(labels)) {
+        const url = photoUrl(data.photos[key]);
+        if (url) photos[key] = url;
+      }
+      if (Object.keys(photos).length) refreshPhotos();
+    }
+    renderPosts(data.posts);
+  }
+
+  async function loadPublicContent() {
+    if (location.hash === '#admin-preview') {
+      let preview;
+      try {
+        preview = JSON.parse(sessionStorage.getItem('earthstar-preview'));
+      } catch { /* Invalid or disabled storage: use public data. */ }
+      finally { try { sessionStorage.removeItem('earthstar-preview'); } catch {} }
+      if (record(preview)) {
+        const badge = node('span', '게시 전 미리보기');
+        badge.className = 'preview-label';
+        one('#home').prepend(badge);
+        render(preview);
+        return;
+      }
+    }
+    if (!['http:', 'https:'].includes(location.protocol)) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch('/api/cms', {cache:'no-store', signal:controller.signal});
+      if (response.ok) render((await response.json()).data);
+    } finally { clearTimeout(timeout); }
+  }
+  renderLinks({});
+  loadPublicContent().catch(() => { /* Keep static page usable offline. */ });
 })();

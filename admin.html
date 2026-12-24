@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>홈페이지 관리 | 지구별 동물병원</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="auth.css">
+  <script src="editor.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div id="auth"></div>
+  <div id="editor" hidden>
+    <header class="ed-head">
+      <div class="ed-wrap ed-bar">
+        <div class="ed-logo"><img src="favicon.svg" width="38" height="38" alt=""><div>지구별 동물병원<small>EARTH STAR</small></div></div>
+        <div class="ed-account"><button id="ed-password" type="button">비밀번호 변경</button><button id="ed-logout" type="button">로그아웃</button></div>
+        <div class="ed-tools">
+          <span id="ed-status" role="status"></span>
+          <button id="ed-preview" type="button">미리보기</button>
+          <button id="ed-save" type="button" class="ed-primary">변경사항 저장</button>
+        </div>
+      </div>
+    </header>
+    <div class="ed-wrap ed-layout">
+      <aside class="ed-side">
+        <h1>홈페이지 관리</h1>
+        <nav id="ed-nav" aria-label="편집 메뉴"></nav>
+        <p>모든 메뉴의 변경사항이 한 번에 저장됩니다. 저장 전 미리보기로 확인하세요.</p>
+      </aside>
+      <main id="ed-main">
+        <div id="ed-feedback" role="alert" hidden></div>
+        <fieldset id="ed-fields" aria-label="홈페이지 편집"></fieldset>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
