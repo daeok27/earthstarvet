@@ -367,7 +367,7 @@
       second.querySelector('img').src = 'icon-cat.svg';
       second.querySelector('span').remove();
       const name = second.querySelector('strong'), about = second.querySelector('p');
-      name.textContent = text(data.doctor2) || '원장';
+      name.textContent = text(data.doctor2) || '대표원장';
       about.textContent = text(data.bio2);
       about.hidden = !about.textContent;
       name.classList.add('managed-copy'); about.classList.add('managed-copy');

@@ -146,7 +146,7 @@ body.nav-drawer-open{overflow:hidden}
 .care-posts p{max-width:70ch;padding:0;color:#435443;font-size:15px;line-height:1.95}
 .care-posts img{max-width:min(100%,800px);height:auto;border-radius:12px}
 .care-posts p+img{margin-top:20px}
-@media(min-width:851px){.hero-intro.managed-copy{max-width:44%}.about-section:has(.managed-copy) .about-art{max-height:680px;align-self:start}}
+@media(min-width:851px){.hero-intro.managed-copy{max-width:44%}.about-section:has(.managed-copy) .about-art{max-height:680px;align-self:start}.about-section:has(.managed-copy) .about-art>img{position:absolute;inset:0}}
 @media(max-width:700px){
  .clinic-notice:not([hidden]){flex-direction:column;gap:5px;padding:15px 18px}
  .care-posts summary{grid-template-columns:auto minmax(0,1fr) 24px;gap:10px;padding-block:17px}
