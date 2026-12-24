@@ -35,5 +35,26 @@
   const setView = view => { const entry = (config.images || {})[view]; if (!entry || !entry.src) return; image.src = entry.src; image.alt = entry.alt || (view === 'exterior' ? '병원 외관' : '병원 공간'); disclaimer.textContent = entry.isIllustration !== false ? '공간 콘셉트 일러스트 · 실제 사진 준비 중' : '지구별 동물병원 · ' + (view === 'exterior' ? '외관' : '공간'); imageCaption.textContent = view === 'exterior' ? '조금 더 편안한 만남을 생각합니다.' : '가족을 기다리는 따뜻한 공간.'; imageNumber.textContent = view === 'exterior' ? '01 / 02' : '02 / 02'; document.querySelectorAll('[data-view]').forEach(button => { const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); }); };
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   setView('exterior');
+  const exoticPhoto = document.querySelector('#exotic-photo');
+  const exoticCategory = document.querySelector('#exotic-category');
+  const exoticDescription = document.querySelector('#exotic-description');
+  const exoticButtons = document.querySelectorAll('[data-exotic]');
+  // Manual selection only: no autoplay, transition, preload loop or extra image layers.
+  const setExotic = species => {
+    const entry = (config.exoticImages || {})[species];
+    if (!entry || !entry.src || !exoticPhoto) return;
+    exoticPhoto.width = entry.width || 1752;
+    exoticPhoto.height = entry.height || 897;
+    exoticPhoto.style.objectPosition = entry.objectPosition || '50% center';
+    exoticPhoto.style.objectFit = entry.objectFit || 'cover';
+    exoticPhoto.srcset = entry.srcset || '';
+    exoticPhoto.src = entry.src;
+    exoticPhoto.alt = entry.alt || 'AI 생성 동물 브랜드 이미지 · 실제 환자 사진이 아닙니다';
+    exoticCategory.textContent = entry.label || '';
+    exoticDescription.textContent = entry.description || '';
+    exoticButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.exotic === species)));
+  };
+  exoticButtons.forEach(button => button.addEventListener('click', () => setExotic(button.dataset.exotic)));
+  setExotic('rabbit');
   document.querySelector('#year').textContent = String(new Date().getFullYear());
 })();
