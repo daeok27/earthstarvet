@@ -155,6 +155,21 @@ body.nav-drawer-open{overflow:hidden}
  .care-posts p{font-size:14px}
 }
 
+/* Official logo files: stacked in the desktop sidebar, one line on small screens. */
+.brand picture{display:block}
+.brand img{display:block;width:auto;height:33px}
+.brand small{display:none}
+@media(max-width:360px){.brand img{height:30px}}
+@media(min-width:1101px){
+ .site-header .brand{padding:34px 18px 30px;gap:0}
+ .site-header .brand img{width:132px;height:auto}
+ .site-header .brand small{display:block;margin-top:14px}
+}
+.footer-brand img{display:block;width:min(260px,70vw);height:auto}
+.footer-brand small{margin-top:14px}
+.director-avatar{overflow:hidden}
+.director-avatar img{display:block;width:100%;height:100%}
+
 /* Yellow cursor on clickable items; press feedback itself lives in app.js. */
 @media(hover:hover) and (pointer:fine){
  :is(a[href],button,summary):not(:disabled,[aria-disabled=true]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2728%27%3E%3Cpath%20d%3D%27M3%202.5V20.3L7.4%2016.3L10.3%2023.2L13.6%2021.8L10.7%2015H16.6Z%27%20fill%3D%27%23ffd23f%27%20stroke%3D%27%23a5812f%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%271%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 3 2,pointer!important}

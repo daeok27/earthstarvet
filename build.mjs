@@ -1,7 +1,7 @@
 import {mkdir,copyFile,readdir,cp} from 'node:fs/promises';
 await mkdir('public',{recursive:true});
 for (const file of await readdir('.')) {
-  if (/^(?:[\w-]+\.(?:webp|svg|css)|(?:app|config|admin|editor|content)\.js|(?:admin|index)\.html)$/.test(file)) await copyFile(file,'public/'+file);
+  if (/^(?:[\w-]+\.(?:webp|svg|css|png|ico)|(?:app|config|admin|editor|content)\.js|(?:admin|index)\.html)$/.test(file)) await copyFile(file,'public/'+file);
 }
 // Pretendard 1.3.9 (SIL OFL 1.1): official unmodified web subset, self-hosted with its license.
 const font='node_modules/pretendard/dist/',out='public/fonts/pretendard-1.3.9/';

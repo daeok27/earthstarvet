@@ -15,3 +15,6 @@
 ## 폰트
 - Pretendard 1.3.9 (Copyright (c) 2021 Kil Hyung-jin, SIL Open Font License 1.1). 상업적 사용·재배포 가능, 폰트 파일 단독 판매 금지. 공식 npm 패키지의 가변 다이나믹 서브셋을 수정 없이 빌드 때 public/fonts/pretendard-1.3.9/에 복사하고 LICENSE.txt를 함께 배포합니다. 폰트 파일을 직접 자르거나 고치지 마세요(고치면 이름을 바꿔야 합니다).
 - 굵기: 400 본문, 500 메뉴·보조, 600 소제목·버튼, 700 제목·강조, 300 큰 숫자. 간판 그림(exterior/interior.svg)의 글씨는 Pretendard 윤곽선입니다.
+
+## 로고
+- 병원이 제공한 공식 로고 파일을 그대로 사용합니다. PC 왼쪽 메뉴 logo-vertical.svg(세로형), 모바일 상단 logo.svg(한 줄형), 하단 logo-sign-white.svg(간판형 흰색), 의료진 자리 icon-dog.svg, 탭 아이콘 favicon.svg/favicon.ico/apple-touch-icon.png, 공유 이미지 og-image.png. 색과 비율을 바꾸지 마세요.
