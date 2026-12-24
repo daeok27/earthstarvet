@@ -38,8 +38,11 @@
     const heading = make('h2','',title);
     heading.id = 'ed-ask-title'; box.setAttribute('aria-labelledby', heading.id);
     no.type = ok.type = 'button';
-    no.onclick = () => box.close(); ok.onclick = () => box.close('yes');
-    box.addEventListener('close', () => { box.remove(); resolve(box.returnValue === 'yes'); });
+    // Settle on the click itself; the native close event can arrive late.
+    const finish = answer => { if (box.open) box.close(); box.remove(); resolve(answer); };
+    no.onclick = () => finish(false); ok.onclick = () => finish(true);
+    box.addEventListener('cancel', e => { e.preventDefault(); finish(false); });
+    box.addEventListener('close', () => finish(false));
     row.append(no, ok); box.append(heading, make('p','',text), row);
     document.body.append(box); box.showModal(); ok.focus();
   });
