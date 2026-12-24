@@ -364,7 +364,7 @@
     if (text(data.doctor2) || text(data.bio2)) {
       const first = one('.director');
       const second = first.cloneNode(true);
-      second.querySelector('img').src = 'icon-cat.svg';
+      second.querySelector('img').src = 'icon-parrot.svg';
       second.querySelector('span').remove();
       const name = second.querySelector('strong'), about = second.querySelector('p');
       name.textContent = text(data.doctor2) || '대표원장';
